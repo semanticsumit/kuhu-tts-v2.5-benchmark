@@ -9,6 +9,7 @@
 |---|---|---|
 | **Zenodo Technical Report** | Permanent citable PDF report (5 pages, v2.5 + Multi-Engine) | [doi.org/10.5281/zenodo.25733367](https://doi.org/10.5281/zenodo.25733367) |
 | **Official Blog (v2.5)** | Full end-to-end comparison report (v1 vs v2.0 vs v2.5 vs 11 engines) | [7silikon.com/blogs/kuhu-tts-v2-5-latency-concurrency-benchmark-report](https://7silikon.com/blogs/kuhu-tts-v2-5-latency-concurrency-benchmark-report) |
+| **Multi-Engine Deep-Dive** | 72 simultaneous TTS streams on one M1 Pro (GPU + ANE + CPU) | [7silikon.com/blogs/running-72-parallel-tts-streams-apple-m1-pro-gpu-ane-cpu](https://7silikon.com/blogs/running-72-parallel-tts-streams-apple-m1-pro-gpu-ane-cpu) |
 | **Hugging Face Model Card** | Evaluation card, tables, charts & metadata | [huggingface.co/7silikon/kuhu-tts-v2.5](https://huggingface.co/7silikon/kuhu-tts-v2.5) |
 | **Hugging Face Dataset** | Public verification dataset card | [huggingface.co/datasets/7silikon/kuhu-tts-v2.5-benchmark](https://huggingface.co/datasets/7silikon/kuhu-tts-v2.5-benchmark) |
 | **Hugging Face Space** | Interactive benchmark dashboard | [huggingface.co/spaces/7silikon/kuhu-tts-v2.5-benchmark](https://huggingface.co/spaces/7silikon/kuhu-tts-v2.5-benchmark) |
@@ -48,6 +49,8 @@ Measured on **one Apple M1 Pro laptop** (`MacBookPro18,1`, 16-core Metal GPU, 32
 
 ## Dual-Engine & Tri-Engine Apple Silicon Study (`MLX GPU` + `CoreML 16-Core ANE` + `CPU AMX`)
 
+![72 Simultaneous TTS Streams on One Apple M1 Pro (GPU + ANE + CPU)](charts/kuhu-v2.5-multi-engine-silicon.png)
+
 Beyond single-engine MLX Metal GPU (**C=48** baseline; **C=56** peak in quiet Terminal run `tri-engine-max-20261229-060142` at `198.7 ms` Aud90, `188.3 ms` PCM90, `RTF90 0.900`), we exported the complete 3-stage Kuhu TTS v2.5 pipeline (`FlowLM 75.52M` + `FlowNet 9.76M` + `Mimi Audio Decoder 10.27M` → real 1,920-sample 24 kHz audio) to **CoreML FP16 (`CPU_AND_NE`)** across static batches `B=1, 8, 16, 24`.
 
 | Configuration (Run ID) | GPU | ANE | CPU Proxy* | Total | GPU Aud90 | ANE P50 / RTF90 | CPU RTF90* | Status |
@@ -77,7 +80,8 @@ Beyond single-engine MLX Metal GPU (**C=48** baseline; **C=56** peak in quiet Te
 ├── charts/
 │   ├── kuhu-v2.5-end-to-end-comparison.png
 │   ├── kuhu-v2.5-concurrency-cliff.png
-│   └── kuhu-v2.5-voices-and-scaling.png
+│   ├── kuhu-v2.5-voices-and-scaling.png
+│   └── kuhu-v2.5-multi-engine-silicon.png
 └── data/
     ├── kuhu-tts-v2.5-benchmark.json     # Unified benchmark summary + protocol notes
     ├── detailed-leaderboard.csv         # 59-column statistical leaderboard
