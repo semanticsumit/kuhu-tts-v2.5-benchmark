@@ -7,7 +7,7 @@
 
 | Platform | Resource | Link |
 |---|---|---|
-| **Zenodo Technical Report** | Permanent citable PDF report (5 pages, v2.5 + Multi-Engine) | [doi.org/10.5281/zenodo.25733367](https://doi.org/10.5281/zenodo.25733367) |
+| **Zenodo Technical Report** | Permanent citable PDF report (**8 pages**, v2.5 + Multi-Engine) — [Direct PDF](Kuhu-TTS-v2.5-Technical-Report.pdf) | [doi.org/10.5281/zenodo.25733367](https://doi.org/10.5281/zenodo.25733367) |
 | **Official Blog (v2.5)** | Full end-to-end comparison report (v1 vs v2.0 vs v2.5 vs 11 engines) | [7silikon.com/blogs/kuhu-tts-v2-5-latency-concurrency-benchmark-report](https://7silikon.com/blogs/kuhu-tts-v2-5-latency-concurrency-benchmark-report) |
 | **Multi-Engine Deep-Dive** | 72 simultaneous TTS streams on one M1 Pro (GPU + ANE + CPU) | [7silikon.com/blogs/running-72-parallel-tts-streams-apple-m1-pro-gpu-ane-cpu](https://7silikon.com/blogs/running-72-parallel-tts-streams-apple-m1-pro-gpu-ane-cpu) |
 | **Hugging Face Model Card** | Evaluation card, tables, charts & metadata | [huggingface.co/7silikon/kuhu-tts-v2.5](https://huggingface.co/7silikon/kuhu-tts-v2.5) |
