@@ -7,6 +7,7 @@
 
 | Platform | Resource | Link |
 |---|---|---|
+| **Zenodo Technical Report** | Permanent citable PDF report (5 pages, v2.5 + Multi-Engine) | [doi.org/10.5281/zenodo.25733367](https://doi.org/10.5281/zenodo.25733367) |
 | **Official Blog (v2.5)** | Full end-to-end comparison report (v1 vs v2.0 vs v2.5 vs 11 engines) | [7silikon.com/blogs/kuhu-tts-v2-5-latency-concurrency-benchmark-report](https://7silikon.com/blogs/kuhu-tts-v2-5-latency-concurrency-benchmark-report) |
 | **Hugging Face Model Card** | Evaluation card, tables, charts & metadata | [huggingface.co/7silikon/kuhu-tts-v2.5](https://huggingface.co/7silikon/kuhu-tts-v2.5) |
 | **Hugging Face Dataset** | Public verification dataset card | [huggingface.co/datasets/7silikon/kuhu-tts-v2.5-benchmark](https://huggingface.co/datasets/7silikon/kuhu-tts-v2.5-benchmark) |
@@ -45,6 +46,28 @@ Measured on **one Apple M1 Pro laptop** (`MacBookPro18,1`, 16-core Metal GPU, 32
 
 ![Kuhu TTS v2.5 Voice Hygiene & 5-Tier Scaling](charts/kuhu-v2.5-voices-and-scaling.png)
 
+## Dual-Engine & Tri-Engine Apple Silicon Study (`MLX GPU` + `CoreML 16-Core ANE` + `CPU AMX`)
+
+Beyond single-engine MLX Metal GPU (**C=48** baseline; **C=56** peak in quiet Terminal run `tri-engine-max-20261229-060142` at `198.7 ms` Aud90, `188.3 ms` PCM90, `RTF90 0.900`), we exported the complete 3-stage Kuhu TTS v2.5 pipeline (`FlowLM 75.52M` + `FlowNet 9.76M` + `Mimi Audio Decoder 10.27M` → real 1,920-sample 24 kHz audio) to **CoreML FP16 (`CPU_AND_NE`)** across static batches `B=1, 8, 16, 24`.
+
+| Configuration (Run ID) | GPU | ANE | CPU Proxy* | Total | GPU Aud90 | ANE P50 / RTF90 | CPU RTF90* | Status |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| **GPU Solo Peak** (`060142`) | 56 | — | — | **56** | 198.7 ms (`RTF 0.900`) | — | — | PASS (Peak Solo) |
+| **ANE Solo B=1** (`061320`, full) | — | 1 | — | 1 | — | 8.07 ms / 0.103 (`9.7×`) | — | PASS |
+| **ANE Solo B=8** (`061320`, full) | — | 8 | — | 8 | — | 25.59 ms / 0.321 (`3.1×`) | — | PASS |
+| **ANE Solo B=16** (`061320`, full) | — | 16 | — | 16 | — | 43.55 ms / 0.547 (`1.8×`) | — | PASS |
+| **ANE Solo B=24** (`061320`, full) | — | 24 | — | 24 | — | 62.52 ms / 0.784 (`1.3×`) | — | PASS |
+| **Hybrid 48+8** (`054310`, core) | 48 | 8 *(no Mimi)* | — | 56 | 171.6 ms (`−3.1%`) | 15.04 ms / 0.210 | — | PASS |
+| **DUAL 40** (`061320`, full) | 32 | 8 *(full)* | — | 40 | 128.3 ms | 25.70 ms / 0.352 | — | PASS |
+| **DUAL 48** (`061320`, full) | 32 | 16 *(full)* | — | 48 | 124.2 ms | 43.58 ms / 0.594 | — | PASS |
+| **DUAL 56** (`061320`, full) | 32 | 24 *(full)* | — | **56** | 130.4 ms | 62.58 ms / 0.861 | — | PASS |
+| **TRI 60** (`061320`, full) | 32 | 24 *(full)* | 4* | 60 | 123.8 ms | 62.47 ms / 0.859 | 0.276* | PASS |
+| **TRI 64** (`061320`, full) | 32 | 24 *(full)* | 8* | 64 | 127.9 ms | 62.76 ms / 0.861 | 0.288* | PASS |
+| **TRI 68** (`061320`, full) | 32 | 24 *(full)* | 12* | 68 | 127.1 ms | 62.61 ms / 0.859 | 0.293* | PASS |
+| **TRI 72** (`061320`, full) | **32** | **24 *(full)*** | **16*** | **72** | **132.8 ms** *(+1.8% vs D56)* | **62.71 ms / 0.856** | **0.287*** | **PASS** |
+
+*Honest scope:* GPU rows are full end-to-end HTTP streaming on unseen Hindi prompts (`cache=OFF`). ANE rows measure complete 3-stage per-frame step latency (`80 ms` frame; full text-to-WAV ANE first-syllable measurement is pending). CPU rows represent a 6-layer AMX/Accelerate FFN proxy only (not full Transformer attention + Mimi). Dynamic auto-routing (`DualEngineRouter`) is a standalone prototype not yet active in live production serving. At `TRI 72`, ANE B=24 shifted only `+0.19 ms` vs. solo (`62.52 → 62.71 ms`), and GPU Aud90 shifted `+3.5%` vs. DUAL 40 (`+1.8%` vs. DUAL 56).
+
 ## Repository Layout
 
 ```text
@@ -61,6 +84,9 @@ Measured on **one Apple M1 Pro laptop** (`MacBookPro18,1`, 16-core Metal GPU, 32
     ├── dataset-manifest.csv             # Per-clip metadata for all 144 unseen Hindi prompts
     ├── tier-latency-table.csv           # 5-tier character-length scaling (26c/5w → 308c/62w)
     ├── concurrency-curve.csv            # Binary-search concurrency cliff (C=1 → 56)
+    ├── tri-engine-max-results.json      # Full 3-stage ANE + DUAL/TRI up to 72 (061320)
+    ├── gpu-solo-56-results.json         # Quiet-Terminal GPU solo C=32→64 peak (060142)
+    ├── hybrid-ane-gpu-results.json      # Hybrid 48 GPU + 8 ANE core run (054310)
     ├── leaderboard.csv
     ├── metadata.json
     ├── detailed-summary.json

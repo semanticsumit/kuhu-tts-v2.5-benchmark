@@ -927,5 +927,546 @@
       "b30_mixed_first_frame_p90_ms": 123.8,
       "b30_mixed_heard_p90_ms": 202.7
     }
+  },
+  "multi_engine_apple_silicon": {
+    "scope_note": "Experimental multi-engine capacity study on the same single Apple M1 Pro (32 GB). GPU rows are full end-to-end HTTP streaming on real Hindi prompts (cache=OFF). ANE rows are complete 3-stage CoreML (FlowLM + FlowNet + Mimi -> 1920-sample 24 kHz audio) per-frame step timings (full text-to-WAV ANE onset pending). CPU rows are a 6-layer AMX/Accelerate FFN proxy only (not full TTS).",
+    "quiet_gpu_solo_max_run": "tri-engine-max-20261229-060142",
+    "quiet_gpu_solo_curve": [
+      {
+        "conc": 32,
+        "ok": 64,
+        "errs": 0,
+        "gpu90": 77.5,
+        "pcm90": 114.7,
+        "aud90": 124.8,
+        "rtf90": 0.421,
+        "passed": true,
+        "reason": ""
+      },
+      {
+        "conc": 40,
+        "ok": 80,
+        "errs": 0,
+        "gpu90": 97.5,
+        "pcm90": 140.0,
+        "aud90": 150.3,
+        "rtf90": 0.516,
+        "passed": true,
+        "reason": ""
+      },
+      {
+        "conc": 48,
+        "ok": 96,
+        "errs": 0,
+        "gpu90": 116.2,
+        "pcm90": 156.0,
+        "aud90": 167.5,
+        "rtf90": 0.599,
+        "passed": true,
+        "reason": ""
+      },
+      {
+        "conc": 52,
+        "ok": 104,
+        "errs": 0,
+        "gpu90": 125.8,
+        "pcm90": 168.5,
+        "aud90": 178.5,
+        "rtf90": 0.663,
+        "passed": true,
+        "reason": ""
+      },
+      {
+        "conc": 56,
+        "ok": 112,
+        "errs": 0,
+        "gpu90": 146.8,
+        "pcm90": 188.3,
+        "aud90": 198.7,
+        "rtf90": 0.9,
+        "passed": true,
+        "reason": ""
+      },
+      {
+        "conc": 64,
+        "ok": 128,
+        "errs": 0,
+        "gpu90": 725.7,
+        "pcm90": 768.2,
+        "aud90": 778.3,
+        "rtf90": 1.097,
+        "passed": false,
+        "reason": "aud90"
+      }
+    ],
+    "coreml_ane_full_3stage_exports": [
+      {
+        "file": "kuhu_flow_net_b1_ane.mlpackage",
+        "batch": 1,
+        "max_abs_diff_vs_fp32": 0.02128,
+        "ane_p50_ms": 0.451,
+        "ane_p90_ms": 0.54
+      },
+      {
+        "file": "kuhu_flow_net_b8_ane.mlpackage",
+        "batch": 8,
+        "max_abs_diff_vs_fp32": 0.05847,
+        "ane_p50_ms": 0.61,
+        "ane_p90_ms": 0.711
+      },
+      {
+        "file": "kuhu_flow_lm_step_b1_ane.mlpackage",
+        "batch": 1,
+        "max_kv": 256,
+        "max_abs_diff_vs_fp32": 0.0151,
+        "ane_p50_ms": 4.674,
+        "ane_p90_ms": 4.788
+      },
+      {
+        "file": "kuhu_flow_lm_step_b8_ane.mlpackage",
+        "batch": 8,
+        "max_kv": 256,
+        "max_abs_diff_vs_fp32": 0.015,
+        "ane_p50_ms": 14.702,
+        "ane_p90_ms": 14.844
+      },
+      {
+        "file": "kuhu_mimi_decoder_b1_ane.mlpackage",
+        "batch": 1,
+        "pytorch_wrapper_max_diff": 0.000752,
+        "ane_fp16_max_diff_vs_fp32": 0.01208,
+        "audio_shape": [
+          1,
+          1,
+          1920
+        ],
+        "p50_ms": 2.833,
+        "p90_ms": 3.064
+      },
+      {
+        "file": "kuhu_mimi_decoder_b8_ane.mlpackage",
+        "batch": 8,
+        "pytorch_wrapper_max_diff": 0.001017,
+        "ane_fp16_max_diff_vs_fp32": 0.01379,
+        "audio_shape": [
+          8,
+          1,
+          1920
+        ],
+        "p50_ms": 10.68,
+        "p90_ms": 10.851
+      },
+      {
+        "file": "kuhu_flow_net_b16_ane.mlpackage",
+        "batch": 16,
+        "max_diff": 0.05764,
+        "p50_ms": 0.649,
+        "p90_ms": 0.66
+      },
+      {
+        "file": "kuhu_flow_lm_step_b16_ane.mlpackage",
+        "batch": 16,
+        "max_diff": 0.01857,
+        "p50_ms": 25.178,
+        "p90_ms": 25.283
+      },
+      {
+        "file": "kuhu_flow_net_b24_ane.mlpackage",
+        "batch": 24,
+        "max_diff": 0.06789,
+        "p50_ms": 0.629,
+        "p90_ms": 0.664
+      },
+      {
+        "file": "kuhu_flow_lm_step_b24_ane.mlpackage",
+        "batch": 24,
+        "max_diff": 0.03852,
+        "p50_ms": 36.098,
+        "p90_ms": 49.791
+      },
+      {
+        "file": "kuhu_mimi_decoder_b16_ane.mlpackage",
+        "batch": 16,
+        "pytorch_wrapper_max_diff": 0.001309,
+        "ane_fp16_max_diff_vs_fp32": 0.01489,
+        "audio_shape": [
+          16,
+          1,
+          1920
+        ],
+        "p50_ms": 18.375,
+        "p90_ms": 18.696
+      },
+      {
+        "file": "kuhu_mimi_decoder_b24_ane.mlpackage",
+        "batch": 24,
+        "pytorch_wrapper_max_diff": 0.001581,
+        "ane_fp16_max_diff_vs_fp32": 0.01978,
+        "audio_shape": [
+          24,
+          1,
+          1920
+        ],
+        "p50_ms": 30.108,
+        "p90_ms": 35.824
+      },
+      {
+        "file": "kuhu_flow_net_b32_ane.mlpackage",
+        "batch": 32,
+        "max_diff": 0.04473,
+        "p50_ms": 0.653,
+        "p90_ms": 0.668
+      }
+    ],
+    "hybrid_48_plus_8_run": "hybrid-ane-gpu-20261229-054310",
+    "hybrid_48_plus_8": {
+      "timestamp_utc": "2026-12-29T00:13:10.506347+00:00",
+      "machine": "MacBookPro18,1",
+      "ram_gb": 32.0,
+      "ncpu": "10",
+      "solo_ane_b1": {
+        "batch": 1,
+        "steps": 576,
+        "p50_ms": 5.18,
+        "p90_ms": 5.4,
+        "rtf_p50": 0.065,
+        "rtf_p90": 0.067
+      },
+      "solo_ane_b8": {
+        "batch": 8,
+        "steps": 267,
+        "p50_ms": 14.99,
+        "p90_ms": 15.07,
+        "rtf_p50": 0.187,
+        "rtf_p90": 0.188
+      },
+      "solo_gpu_48": {
+        "total": 96,
+        "gpu50": 115.84,
+        "gpu90": 121.98,
+        "pcm90": 167.07,
+        "aud90": 177.07,
+        "rtf90": 0.6
+      },
+      "hybrid_56": {
+        "gpu_48": {
+          "total": 96,
+          "gpu50": 116.93,
+          "gpu90": 121.9,
+          "pcm90": 161.47,
+          "aud90": 171.55,
+          "rtf90": 0.63
+        },
+        "ane_8": {
+          "batch": 8,
+          "steps": 647,
+          "p50_ms": 15.04,
+          "p90_ms": 16.77,
+          "rtf_p50": 0.188,
+          "rtf_p90": 0.21
+        },
+        "gpu_aud90_delta_pct": -3.1
+      }
+    },
+    "tri_engine_72_run": "tri-engine-max-20261229-061320",
+    "tri_engine_ane_solo": [
+      {
+        "batch": 1,
+        "with_mimi": true,
+        "steps": 372,
+        "p50_ms": 8.07,
+        "p90_ms": 8.23,
+        "rtf50": 0.101,
+        "rtf90": 0.103,
+        "passed": true
+      },
+      {
+        "batch": 8,
+        "with_mimi": true,
+        "steps": 118,
+        "p50_ms": 25.59,
+        "p90_ms": 25.71,
+        "rtf50": 0.32,
+        "rtf90": 0.321,
+        "passed": true
+      },
+      {
+        "batch": 16,
+        "with_mimi": true,
+        "steps": 69,
+        "p50_ms": 43.55,
+        "p90_ms": 43.73,
+        "rtf50": 0.544,
+        "rtf90": 0.547,
+        "passed": true
+      },
+      {
+        "batch": 24,
+        "with_mimi": true,
+        "steps": 48,
+        "p50_ms": 62.52,
+        "p90_ms": 62.69,
+        "rtf50": 0.781,
+        "rtf90": 0.784,
+        "passed": true
+      }
+    ],
+    "tri_engine_dual": [
+      {
+        "total": 40,
+        "gpu_c": 32,
+        "ane_b": 8,
+        "gpu": {
+          "conc": 32,
+          "ok": 64,
+          "errs": 0,
+          "gpu90": 78.8,
+          "pcm90": 118.2,
+          "aud90": 128.3,
+          "rtf90": 0.46,
+          "passed": true,
+          "reason": ""
+        },
+        "ane": {
+          "batch": 8,
+          "with_mimi": true,
+          "steps": 343,
+          "p50_ms": 25.7,
+          "p90_ms": 28.14,
+          "rtf50": 0.321,
+          "rtf90": 0.352
+        },
+        "passed": true
+      },
+      {
+        "total": 48,
+        "gpu_c": 32,
+        "ane_b": 16,
+        "gpu": {
+          "conc": 32,
+          "ok": 64,
+          "errs": 0,
+          "gpu90": 78.2,
+          "pcm90": 114.2,
+          "aud90": 124.2,
+          "rtf90": 0.461,
+          "passed": true,
+          "reason": ""
+        },
+        "ane": {
+          "batch": 16,
+          "with_mimi": true,
+          "steps": 203,
+          "p50_ms": 43.58,
+          "p90_ms": 47.51,
+          "rtf50": 0.545,
+          "rtf90": 0.594
+        },
+        "passed": true
+      },
+      {
+        "total": 56,
+        "gpu_c": 32,
+        "ane_b": 24,
+        "gpu": {
+          "conc": 32,
+          "ok": 64,
+          "errs": 0,
+          "gpu90": 78.2,
+          "pcm90": 120.4,
+          "aud90": 130.4,
+          "rtf90": 0.441,
+          "passed": true,
+          "reason": ""
+        },
+        "ane": {
+          "batch": 24,
+          "with_mimi": true,
+          "steps": 141,
+          "p50_ms": 62.58,
+          "p90_ms": 68.89,
+          "rtf50": 0.782,
+          "rtf90": 0.861
+        },
+        "passed": true
+      }
+    ],
+    "tri_engine_tri": [
+      {
+        "total": 58,
+        "gpu_c": 32,
+        "ane_b": 24,
+        "cpu_b": 2,
+        "gpu": {
+          "conc": 32,
+          "ok": 64,
+          "errs": 0,
+          "gpu90": 79.8,
+          "pcm90": 195.9,
+          "aud90": 206.0,
+          "rtf90": 0.472,
+          "passed": true,
+          "reason": ""
+        },
+        "ane": {
+          "batch": 24,
+          "with_mimi": true,
+          "steps": 141,
+          "p50_ms": 62.47,
+          "p90_ms": 68.66,
+          "rtf50": 0.781,
+          "rtf90": 0.858
+        },
+        "cpu": {
+          "batch": 2,
+          "steps": 426,
+          "p50_ms": 20.97,
+          "p90_ms": 21.15,
+          "rtf50": 0.262,
+          "rtf90": 0.264
+        },
+        "passed": true
+      },
+      {
+        "total": 60,
+        "gpu_c": 32,
+        "ane_b": 24,
+        "cpu_b": 4,
+        "gpu": {
+          "conc": 32,
+          "ok": 64,
+          "errs": 0,
+          "gpu90": 78.0,
+          "pcm90": 113.6,
+          "aud90": 123.8,
+          "rtf90": 0.461,
+          "passed": true,
+          "reason": ""
+        },
+        "ane": {
+          "batch": 24,
+          "with_mimi": true,
+          "steps": 141,
+          "p50_ms": 62.47,
+          "p90_ms": 68.71,
+          "rtf50": 0.781,
+          "rtf90": 0.859
+        },
+        "cpu": {
+          "batch": 4,
+          "steps": 412,
+          "p50_ms": 21.81,
+          "p90_ms": 22.1,
+          "rtf50": 0.273,
+          "rtf90": 0.276
+        },
+        "passed": true
+      },
+      {
+        "total": 64,
+        "gpu_c": 32,
+        "ane_b": 24,
+        "cpu_b": 8,
+        "gpu": {
+          "conc": 32,
+          "ok": 64,
+          "errs": 0,
+          "gpu90": 80.3,
+          "pcm90": 117.9,
+          "aud90": 127.9,
+          "rtf90": 0.458,
+          "passed": true,
+          "reason": ""
+        },
+        "ane": {
+          "batch": 24,
+          "with_mimi": true,
+          "steps": 140,
+          "p50_ms": 62.76,
+          "p90_ms": 68.91,
+          "rtf50": 0.784,
+          "rtf90": 0.861
+        },
+        "cpu": {
+          "batch": 8,
+          "steps": 406,
+          "p50_ms": 21.78,
+          "p90_ms": 23.06,
+          "rtf50": 0.272,
+          "rtf90": 0.288
+        },
+        "passed": true
+      },
+      {
+        "total": 68,
+        "gpu_c": 32,
+        "ane_b": 24,
+        "cpu_b": 12,
+        "gpu": {
+          "conc": 32,
+          "ok": 64,
+          "errs": 0,
+          "gpu90": 80.4,
+          "pcm90": 116.8,
+          "aud90": 127.1,
+          "rtf90": 0.454,
+          "passed": true,
+          "reason": ""
+        },
+        "ane": {
+          "batch": 24,
+          "with_mimi": true,
+          "steps": 141,
+          "p50_ms": 62.61,
+          "p90_ms": 68.71,
+          "rtf50": 0.783,
+          "rtf90": 0.859
+        },
+        "cpu": {
+          "batch": 12,
+          "steps": 388,
+          "p50_ms": 23.19,
+          "p90_ms": 23.43,
+          "rtf50": 0.29,
+          "rtf90": 0.293
+        },
+        "passed": true
+      },
+      {
+        "total": 72,
+        "gpu_c": 32,
+        "ane_b": 24,
+        "cpu_b": 16,
+        "gpu": {
+          "conc": 32,
+          "ok": 64,
+          "errs": 0,
+          "gpu90": 80.6,
+          "pcm90": 122.4,
+          "aud90": 132.8,
+          "rtf90": 0.44,
+          "passed": true,
+          "reason": ""
+        },
+        "ane": {
+          "batch": 24,
+          "with_mimi": true,
+          "steps": 141,
+          "p50_ms": 62.71,
+          "p90_ms": 68.48,
+          "rtf50": 0.784,
+          "rtf90": 0.856
+        },
+        "cpu": {
+          "batch": 16,
+          "steps": 396,
+          "p50_ms": 22.74,
+          "p90_ms": 22.99,
+          "rtf50": 0.284,
+          "rtf90": 0.287
+        },
+        "passed": true
+      }
+    ]
   }
 }
