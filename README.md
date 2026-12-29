@@ -14,7 +14,7 @@
 | **Hugging Face Dataset** | Public verification dataset card | [huggingface.co/datasets/7silikon/kuhu-tts-v2.5-benchmark](https://huggingface.co/datasets/7silikon/kuhu-tts-v2.5-benchmark) |
 | **Hugging Face Space** | Interactive benchmark dashboard | [huggingface.co/spaces/7silikon/kuhu-tts-v2.5-benchmark](https://huggingface.co/spaces/7silikon/kuhu-tts-v2.5-benchmark) |
 | **Machine-Readable JSON** | Hosted on 7 Silikon R2 CDN | [kuhu-tts-v2.5-benchmark.json](https://7silikon.com/api/public-media/benchmarks/kuhu-tts-v2.5-benchmark.json) |
-| **Live AI Voice Agents** | 14 Indian languages, starting ₹0.50/min | [7silikon.com/ai-voice-agents](https://7silikon.com/ai-voice-agents) |
+| **Live AI Voice Agents** | Full AI calling pipeline (STT + LLM + Kuhu TTS + dashboard), starting ₹0.50/min* (*number rental separate; TTS API at GPU scale) | [7silikon.com/ai-voice-agents](https://7silikon.com/ai-voice-agents) |
 
 ![Kuhu TTS v2.5 vs v2.0, v1 & 11 Indian/Global TTS Engines](charts/kuhu-v2.5-end-to-end-comparison.png)
 
